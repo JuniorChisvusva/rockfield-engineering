@@ -15,15 +15,22 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setTheme] = useState<ThemeMode>("dark");
 
   useEffect(() => {
-    const storedTheme = window.localStorage.getItem("rockfield-theme") as ThemeMode | null;
+    const storedTheme = window.localStorage.getItem("rockfield-theme");
     const systemPrefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-    const initialTheme = storedTheme ?? (systemPrefersDark ? "dark" : "light");
+    const initialTheme = storedTheme === "light" || storedTheme === "dark"
+      ? storedTheme
+      : systemPrefersDark
+        ? "dark"
+        : "light";
+
     setTheme(initialTheme);
     document.documentElement.classList.toggle("dark", initialTheme === "dark");
+    document.documentElement.style.colorScheme = initialTheme;
   }, []);
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", theme === "dark");
+    document.documentElement.style.colorScheme = theme;
     window.localStorage.setItem("rockfield-theme", theme);
   }, [theme]);
 
