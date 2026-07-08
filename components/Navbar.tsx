@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -66,14 +67,8 @@ export default function Navbar() {
       }`}
     >
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
-        <Link href="/" className="flex items-center gap-3 text-white" onClick={handleLinkSelect}>
-          <div className="flex h-10 w-10 items-center justify-center rounded-full bg-blue-600/90 text-lg font-semibold shadow-lg">
-            RF
-          </div>
-          <div>
-            <p className="text-lg font-semibold tracking-wide">Rockfield</p>
-            <p className="text-xs uppercase tracking-[0.3em] text-slate-300">Engineering</p>
-          </div>
+        <Link href="/" className="flex items-center" onClick={handleLinkSelect}>
+          <img src="/images/logo.png" alt="Rockfield Engineering" className="h-10 w-auto" />
         </Link>
 
         <div className="hidden items-center gap-6 lg:flex">
