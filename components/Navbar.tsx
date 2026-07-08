@@ -1,27 +1,29 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X, PhoneCall, MapPin, ChevronDown } from "lucide-react";
 
 const primaryLinks = [
-  { href: "#home", label: "Home" },
-  { href: "#about", label: "About Us" },
-  { href: "#products", label: "Products" },
-  { href: "#services", label: "Services" },
+  { href: "/", label: "Home" },
+  { href: "/about", label: "About Us" },
+  { href: "/products", label: "Products" },
+  { href: "/services", label: "Services" },
 ];
 
 const moreLinks = [
-  { href: "#industries", label: "Industries" },
-  { href: "#brands", label: "Brands" },
-  { href: "#testimonials", label: "Testimonials" },
-  { href: "#contact", label: "Contact" },
+  { href: "/industries", label: "Industries" },
+  { href: "/brands", label: "Brands" },
+  { href: "/testimonials", label: "Testimonials" },
+  { href: "/contact", label: "Contact" },
 ];
 
 const allLinks = [...primaryLinks, ...moreLinks];
 
 export default function Navbar() {
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -40,15 +42,22 @@ export default function Navbar() {
         setMoreOpen(false);
       }
     };
-
     document.addEventListener("mousedown", handlePointerDown);
     return () => document.removeEventListener("mousedown", handlePointerDown);
   }, []);
+
+  useEffect(() => {
+    setOpen(false);
+    setMoreOpen(false);
+  }, [pathname]);
 
   const handleLinkSelect = () => {
     setOpen(false);
     setMoreOpen(false);
   };
+
+  const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname?.startsWith(href));
+  const isMoreActive = moreLinks.some((link) => isActive(link.href));
 
   return (
     <header
@@ -57,7 +66,7 @@ export default function Navbar() {
       }`}
     >
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
-        <Link href="#home" className="flex items-center gap-3 text-white" onClick={handleLinkSelect}>
+        <Link href="/" className="flex items-center gap-3 text-white" onClick={handleLinkSelect}>
           <div className="flex h-10 w-10 items-center justify-center rounded-full bg-blue-600/90 text-lg font-semibold shadow-lg">
             RF
           </div>
@@ -69,7 +78,14 @@ export default function Navbar() {
 
         <div className="hidden items-center gap-6 lg:flex">
           {primaryLinks.map((link) => (
-            <Link key={link.href} href={link.href} className="text-sm font-medium text-slate-200 transition hover:text-blue-400" onClick={handleLinkSelect}>
+            <Link
+              key={link.href}
+              href={link.href}
+              className={`text-sm font-medium transition hover:text-blue-400 ${
+                isActive(link.href) ? "text-blue-400" : "text-slate-200"
+              }`}
+              onClick={handleLinkSelect}
+            >
               {link.label}
             </Link>
           ))}
@@ -83,7 +99,9 @@ export default function Navbar() {
             <button
               type="button"
               onClick={() => setMoreOpen((value) => !value)}
-              className="flex items-center gap-1 text-sm font-medium text-slate-200 transition hover:text-blue-400"
+              className={`flex items-center gap-1 text-sm font-medium transition hover:text-blue-400 ${
+                isMoreActive ? "text-blue-400" : "text-slate-200"
+              }`}
               aria-expanded={moreOpen}
             >
               More
@@ -103,7 +121,9 @@ export default function Navbar() {
                     <Link
                       key={link.href}
                       href={link.href}
-                      className="block rounded-xl px-3 py-2 text-sm font-medium text-slate-200 transition hover:bg-white/10 hover:text-blue-400"
+                      className={`block rounded-xl px-3 py-2 text-sm font-medium transition hover:bg-white/10 hover:text-blue-400 ${
+                        isActive(link.href) ? "text-blue-400" : "text-slate-200"
+                      }`}
                       onClick={handleLinkSelect}
                     >
                       {link.label}
@@ -116,11 +136,7 @@ export default function Navbar() {
         </div>
 
         <div className="hidden items-center gap-3 lg:flex">
-          <a
-            href="tel:+263785989225"
-            className="rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sm font-medium text-white transition hover:bg-white/20"
-            style={{ borderRadius: "9999px", padding: "0.5rem 1rem" }}
-          >
+          <a href="tel:+263785989225" className="rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sm font-medium text-white transition hover:bg-white/20">
             Call Now
           </a>
           <a
@@ -128,17 +144,18 @@ export default function Navbar() {
             target="_blank"
             rel="noreferrer"
             className="rounded-full px-4 py-2 text-sm font-medium text-white transition hover:opacity-90"
-            style={{ backgroundColor: "var(--color-primary-blue)", borderRadius: "9999px", padding: "0.5rem 1rem" }}
+            style={{ backgroundColor: "var(--color-primary-blue)" }}
           >
             Find Us
           </a>
-          <a
-            href="#contact"
+          <Link
+            href="/contact"
             className="rounded-full px-4 py-2 text-sm font-semibold transition hover:opacity-90"
-            style={{ backgroundColor: "var(--color-surface)", color: "var(--color-bg-dark)", borderRadius: "9999px", padding: "0.5rem 1rem" }}
+            style={{ backgroundColor: "var(--color-surface)", color: "var(--color-bg-dark)" }}
+            onClick={handleLinkSelect}
           >
             Get Quote
-          </a>
+          </Link>
         </div>
 
         <button
@@ -162,7 +179,14 @@ export default function Navbar() {
           >
             <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-4 sm:px-6">
               {allLinks.map((link) => (
-                <Link key={link.href} href={link.href} className="text-sm font-medium text-slate-200 transition hover:text-blue-400" onClick={handleLinkSelect}>
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className={`text-sm font-medium transition hover:text-blue-400 ${
+                    isActive(link.href) ? "text-blue-400" : "text-slate-200"
+                  }`}
+                  onClick={handleLinkSelect}
+                >
                   {link.label}
                 </Link>
               ))}
