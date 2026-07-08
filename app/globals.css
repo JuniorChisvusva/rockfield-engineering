@@ -1,37 +1,25 @@
 @import "tailwindcss";
 
-@custom-variant dark (&:where(.dark, .dark *));
-
 :root {
   --background: #020617;
   --foreground: #f8fafc;
-  --panel: rgba(15, 23, 42, 0.82);
-  --panel-strong: #0f172a;
-  --border-color: rgba(148, 163, 184, 0.24);
-}
-
-html.dark {
-  --background: #f8fafc;
-  --foreground: #020617;
-  --panel: rgba(255, 255, 255, 0.9);
-  --panel-strong: #ffffff;
-  --border-color: rgba(15, 23, 42, 0.12);
+  --color-bg-dark: #020617;
+  --color-bg-dark-rgb: 2, 6, 23;
+  --color-primary-blue: #2563eb;
+  --color-primary-blue-rgb: 37, 99, 235;
+  --color-surface: #ffffff;
+  --color-surface-muted: rgba(255, 255, 255, 0.1);
+  --color-text-muted: #cbd5e1;
 }
 
 html {
   scroll-behavior: smooth;
-  color-scheme: dark;
-}
-
-html.dark {
-  color-scheme: light;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
-  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 ::selection {
@@ -49,16 +37,4 @@ body {
 
 .premium-card-soft {
   @apply transition-all duration-300 hover:-translate-y-2 hover:border-blue-400/50 hover:shadow-[0_0_30px_rgba(37,99,235,0.2)] hover:bg-white/15;
-}
-
-.dark .premium-card {
-  background-color: var(--panel-strong);
-  border-color: var(--border-color);
-  color: var(--foreground);
-}
-
-.dark .premium-card-soft {
-  background-color: var(--panel);
-  border-color: var(--border-color);
-  color: var(--foreground);
 }

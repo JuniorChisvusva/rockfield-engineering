@@ -3,24 +3,20 @@
 import { useMemo, useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import { Search, ArrowRight, Download, X } from "lucide-react";
+import { Search, ArrowRight, Download, X, ChevronLeft, ChevronRight } from "lucide-react";
 import SectionLabel from "./SectionLabel";
+import type { ProductCardData } from "@/lib/product-content";
 
-const products = [
-  { title: "Bearings", description: "NSK, FAG, NTN, SKF and Timken bearings for industrial reliability.", category: "Bearings", image: "/products/bearings.jpg", gallery: ["/products/bearings.jpg", "/products/transmission.jpg", "/products/motors.jpg"] },
-  { title: "Transmission Components", description: "Vee belts, chains, oil seals and belt fasteners for power transmission systems.", category: "Power Transmission", image: "/products/transmission.jpg", gallery: ["/products/transmission.jpg", "/products/bearings.jpg", "/products/handling.jpg"] },
-  { title: "Gearboxes & Motors", description: "Efficient gear reducers, motors and related drive components for heavy-duty use.", category: "Motors", image: "/products/motors.jpg", gallery: ["/products/motors.jpg", "/products/handling.jpg", "/products/forklifts.jpg"] },
-  { title: "Material Handling", description: "Chain blocks, hoists, cranes and lifting equipment for warehouse and site operations.", category: "Lifting", image: "/products/handling.jpg", gallery: ["/products/handling.jpg", "/products/rigging.jpg", "/products/motors.jpg"] },
-  { title: "Forklift Solutions", description: "Reach trucks, pallet trolleys, stackers and forklifts for modern logistics operations.", category: "Forklifts", image: "/products/forklifts.jpg", gallery: ["/products/forklifts.jpg", "/products/handling.jpg", "/products/rigging.jpg"] },
-  { title: "Rigging Equipment", description: "Heavy-duty rigging systems designed for challenging operational environments.", category: "Rigging", image: "/products/rigging.jpg", gallery: ["/products/rigging.jpg", "/products/transmission.jpg", "/products/bearings.jpg"] },
-];
+type ProductsProps = {
+  products: ProductCardData[];
+};
 
-const categories = ["All", "Bearings", "Power Transmission", "Motors", "Lifting", "Forklifts", "Rigging"];
-
-export default function Products() {
+export default function Products({ products }: ProductsProps) {
   const [query, setQuery] = useState("");
   const [activeCategory, setActiveCategory] = useState("All");
-  const [activeGallery, setActiveGallery] = useState<string | null>(null);
+  const [activeGallery, setActiveGallery] = useState<{ product: ProductCardData; index: number } | null>(null);
+
+  const categories = useMemo(() => ["All", ...Array.from(new Set(products.map((product) => product.category)))], [products]);
 
   const filteredProducts = useMemo(() => {
     return products.filter((product) => {
@@ -28,7 +24,22 @@ export default function Products() {
       const haystack = `${product.title} ${product.description} ${product.category}`.toLowerCase();
       return matchesCategory && haystack.includes(query.toLowerCase());
     });
-  }, [activeCategory, query]);
+  }, [activeCategory, products, query]);
+
+  const openGallery = (product: ProductCardData, index = 0) => {
+    setActiveGallery({ product, index });
+  };
+
+  const changeGalleryImage = (direction: 1 | -1) => {
+    setActiveGallery((current) => {
+      if (!current) {
+        return current;
+      }
+
+      const nextIndex = (current.index + direction + current.product.images.length) % current.product.images.length;
+      return { ...current, index: nextIndex };
+    });
+  };
 
   return (
     <section id="products" className="bg-slate-900 px-4 py-24 text-white sm:px-6 lg:px-8">
@@ -48,7 +59,14 @@ export default function Products() {
 
         <div className="mt-8 flex flex-wrap gap-3">
           {categories.map((category) => (
-            <button key={category} onClick={() => setActiveCategory(category)} className={`rounded-full px-4 py-2 text-sm font-medium transition ${activeCategory === category ? "bg-blue-600 text-white" : "bg-white/10 text-slate-300 hover:bg-white/20"}`}>
+            <button
+              key={category}
+              onClick={() => setActiveCategory(category)}
+              className={`rounded-full px-4 py-2 text-sm font-medium transition ${activeCategory === category ? "text-[var(--color-surface)]" : "text-slate-300 hover:bg-white/20"}`}
+              style={{
+                backgroundColor: activeCategory === category ? "var(--color-primary-blue)" : "rgba(255, 255, 255, 0.1)",
+              }}
+            >
               {category}
             </button>
           ))}
@@ -56,24 +74,62 @@ export default function Products() {
 
         <div className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
           {filteredProducts.map((product, index) => (
-            <motion.article key={product.title} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: index * 0.06 }} className="premium-card group overflow-hidden rounded-[1.7rem] border border-white/10 bg-slate-950/70">
-              <button type="button" onClick={() => setActiveGallery(product.gallery[0])} className="block h-40 w-full overflow-hidden">
-                <Image src={product.image} alt={product.title} width={800} height={480} className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+            <motion.article
+              key={product.title}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: index * 0.06 }}
+              className="group overflow-hidden rounded-[1.7rem] border border-white/10 bg-slate-950/70"
+              style={{ boxShadow: "0 4px 20px rgba(var(--color-primary-blue-rgb), 0.12)", borderColor: "rgba(var(--color-primary-blue-rgb), 0.2)" }}
+            >
+              <button type="button" onClick={() => openGallery(product, 0)} className="block h-40 w-full overflow-hidden">
+                <Image
+                  src={product.thumbnail.src}
+                  alt={product.thumbnail.alt}
+                  width={800}
+                  height={480}
+                  className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                  style={{ backgroundColor: "rgba(var(--color-primary-blue-rgb), 0.08)" }}
+                />
               </button>
               <div className="p-6">
-                <p className="text-sm uppercase tracking-[0.3em] text-blue-400">{product.category}</p>
+                <p className="text-sm uppercase tracking-[0.3em]" style={{ color: "var(--color-primary-blue)" }}>{product.category}</p>
                 <h3 className="mt-3 text-xl font-semibold">{product.title}</h3>
                 <p className="mt-3 text-sm leading-7 text-slate-300">{product.description}</p>
                 <div className="mt-4 flex flex-wrap gap-2">
-                  {product.gallery.slice(0, 3).map((image) => (
-                    <button key={image} type="button" onClick={() => setActiveGallery(image)} className="h-12 w-12 overflow-hidden rounded-lg border border-white/10 bg-slate-900/70">
-                      <Image src={image} alt="Product preview" width={96} height={96} className="h-full w-full object-cover" />
+                  {product.previewImages.map((image, previewIndex) => (
+                    <button
+                      key={image.src}
+                      type="button"
+                      onClick={() => openGallery(product, previewIndex)}
+                      className="h-12 w-12 overflow-hidden rounded-lg border border-white/10"
+                      style={{ backgroundColor: "rgba(var(--color-primary-blue-rgb), 0.08)" }}
+                    >
+                      <Image
+                        src={image.src}
+                        alt={image.alt}
+                        width={96}
+                        height={96}
+                        className="h-full w-full object-cover"
+                        style={{ backgroundColor: "rgba(var(--color-primary-blue-rgb), 0.08)" }}
+                      />
                     </button>
                   ))}
                 </div>
                 <div className="mt-6 flex flex-wrap gap-3">
-                  <a href="#contact" className="inline-flex items-center gap-2 rounded-full bg-blue-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-blue-500">Request Quote <ArrowRight size={16} /></a>
-                  <a href="/products/spec-sheet.pdf" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-white/10 px-4 py-2 text-sm font-semibold text-slate-200 transition hover:bg-white/10"><Download size={16} /> Download</a>
+                  <a href="#contact" className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold text-white transition hover:opacity-90" style={{ backgroundColor: "var(--color-primary-blue)" }}>
+                    Request Quote <ArrowRight size={16} />
+                  </a>
+                  <a
+                    href="/products/spec-sheet.pdf"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold transition hover:bg-white/10"
+                    style={{ borderColor: "rgba(var(--color-primary-blue-rgb), 0.25)", color: "var(--color-primary-blue)" }}
+                  >
+                    <Download size={16} /> Download
+                  </a>
                 </div>
               </div>
             </motion.article>
@@ -87,8 +143,21 @@ export default function Products() {
             <button type="button" onClick={() => setActiveGallery(null)} className="absolute right-4 top-4 rounded-full border border-white/20 bg-white/10 p-3 text-white">
               <X size={20} />
             </button>
-            <div className="relative h-[70vh] w-full max-w-5xl overflow-hidden rounded-[2rem] border border-white/10">
-              <Image src={activeGallery} alt="Product gallery image" fill className="object-contain" />
+            <div className="flex w-full max-w-5xl flex-col items-center gap-4">
+              <div className="relative h-[70vh] w-full overflow-hidden rounded-[2rem] border border-white/10">
+                <Image src={activeGallery.product.images[activeGallery.index].src} alt={activeGallery.product.images[activeGallery.index].alt} fill className="object-contain" />
+              </div>
+              <div className="flex items-center gap-3 rounded-full border border-white/10 bg-white/10 px-4 py-2 text-sm text-slate-200 backdrop-blur">
+                <button type="button" onClick={() => changeGalleryImage(-1)} className="rounded-full border border-white/10 p-2 transition hover:bg-white/10">
+                  <ChevronLeft size={16} />
+                </button>
+                <span>
+                  {activeGallery.index + 1} / {activeGallery.product.images.length}
+                </span>
+                <button type="button" onClick={() => changeGalleryImage(1)} className="rounded-full border border-white/10 p-2 transition hover:bg-white/10">
+                  <ChevronRight size={16} />
+                </button>
+              </div>
             </div>
           </motion.div>
         )}

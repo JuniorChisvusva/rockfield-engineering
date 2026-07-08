@@ -1,8 +1,10 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { BadgeCheck, Compass, Target, TrendingUp } from "lucide-react";
 import SectionLabel from "./SectionLabel";
+import type { ProductImageData } from "@/lib/product-content";
 
 const counters = [
   { value: "5000+", label: "Products" },
@@ -17,7 +19,11 @@ const values = [
   { title: "Values", text: "Integrity, precision, efficiency, partnership and long-term reliability." },
 ];
 
-export default function About() {
+type AboutProps = {
+  teamImages: ProductImageData[];
+};
+
+export default function About({ teamImages }: AboutProps) {
   return (
     <section id="about" className="bg-slate-950 px-4 py-24 text-white sm:px-6 lg:px-8">
       <div className="mx-auto max-w-7xl">
@@ -70,6 +76,27 @@ export default function About() {
             </motion.div>
           ))}
         </div>
+
+        {teamImages.length > 0 && (
+          <div className="mt-12 rounded-[2rem] border border-white/10 bg-slate-900/70 p-8">
+            <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+              <div>
+                <SectionLabel text="Our Team" />
+                <h3 className="mt-2 text-2xl font-semibold">People and partnerships behind the products.</h3>
+              </div>
+              <p className="max-w-xl text-sm leading-7 text-slate-300">The Rockfield team combines technical knowledge with a practical understanding of industrial operations across Southern Africa.</p>
+            </div>
+            <div className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+              {teamImages.map((image) => (
+                <div key={image.src} className="overflow-hidden rounded-[1.4rem] border border-white/10 bg-slate-950/70">
+                  <div className="relative aspect-[4/3]">
+                    <Image src={image.src} alt={image.alt} fill className="object-cover" />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
 
         <div className="mt-10 rounded-[2rem] border border-white/10 bg-gradient-to-r from-blue-600/20 to-slate-900 p-8">
           <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
