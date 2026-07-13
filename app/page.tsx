@@ -1,49 +1,54 @@
 ﻿import Link from "next/link";
 import Hero from "@/components/Hero";
+import Section from "@/components/ui/Section";
 
 export default function Home() {
   return (
     <>
       <Hero />
 
-      <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
-        <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
+      <Section spacing="xl" background="darker">
+        <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
           <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.3em] text-blue-400">About Us</p>
-            <h2 className="mt-3 text-3xl font-bold sm:text-4xl">
+            <span className="inline-flex items-center gap-2 rounded-full border border-blue-500/20 bg-blue-600/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.3em] text-blue-400">
+              About Us
+            </span>
+            <h2 className="mt-5 text-3xl font-semibold sm:text-4xl lg:text-5xl text-balance">
               Zimbabwe&apos;s trusted industrial engineering partner
             </h2>
-            <p className="mt-4 text-slate-300">
-              Rockfield Engineering supplies premium industrial equipment, lifting solutions, bearings
-              and power transmission products, backed by decades of combined technical experience.
+            <p className="mt-6 text-base leading-8 text-slate-400">
+              Bearings, seals, transmissions, motors and filters — one source for the replacement, resale and OEM markets. Authorised distributor for the world&apos;s leading engineering brands.
             </p>
             <Link
               href="/about"
-              className="mt-6 inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-white transition hover:opacity-90"
-              style={{ backgroundColor: "var(--color-primary-blue)" }}
+              className="mt-8 inline-flex items-center gap-2 rounded-full bg-blue-600 px-7 py-3.5 text-sm font-semibold text-white transition-all duration-200 hover:bg-blue-500 hover:shadow-[0_0_30px_rgba(37,99,235,0.3)]"
             >
               Learn more about us
             </Link>
           </div>
         </div>
-      </section>
+      </Section>
 
-      <section className="mx-auto max-w-7xl px-4 pb-24 sm:px-6 lg:px-8">
-        <div className="mb-10">
-          <p className="text-sm font-semibold uppercase tracking-[0.3em] text-blue-400">Products</p>
-          <h2 className="mt-3 text-3xl font-bold sm:text-4xl">What we supply</h2>
-          <p className="mt-4 max-w-2xl text-slate-300">
-            Bearings, oil seals, vee belts, sprockets, pulleys, couplings, transmission chains and more —
-            explore our full catalogue with images and technical data sheets.
-          </p>
+      <Section spacing="xl" background="dark">
+        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <div className="max-w-3xl">
+            <span className="inline-flex items-center gap-2 rounded-full border border-blue-500/20 bg-blue-600/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.3em] text-blue-400">
+              Products
+            </span>
+            <h2 className="mt-5 text-3xl font-semibold sm:text-4xl lg:text-5xl text-balance">What we supply</h2>
+            <p className="mt-4 max-w-2xl text-sm leading-7 text-slate-400">
+              Bearings, oil seals, vee belts, sprockets, pulleys, couplings, transmission chains and more —
+              explore our full catalogue with images and technical data sheets.
+            </p>
+          </div>
+          <Link
+            href="/products"
+            className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-6 py-3 text-sm font-semibold text-white transition-all duration-200 hover:border-white/20 hover:bg-white/10"
+          >
+            View all products
+          </Link>
         </div>
-        <Link
-          href="/products"
-          className="inline-flex items-center gap-2 rounded-full border border-white/20 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
-        >
-          View all products
-        </Link>
-      </section>
+      </Section>
     </>
   );
 }
