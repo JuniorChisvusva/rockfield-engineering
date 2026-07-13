@@ -108,7 +108,7 @@ export const seoDefaults = {
     googleBot: {
       index: true,
       follow: true,
-      "max-image-preview": "large",
+      "max-image-preview": "large" as const,
       "max-snippet": -1,
       "max-video-preview": -1,
     },

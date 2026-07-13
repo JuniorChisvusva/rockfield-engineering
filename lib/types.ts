@@ -57,3 +57,10 @@ export interface ContactInfo {
     mapsQuery: string;
   };
 }
+
+export interface Brand {
+  name: string;
+  description: string;
+  category: string;
+  logo: string;
+}

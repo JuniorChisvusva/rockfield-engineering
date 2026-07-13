@@ -31,7 +31,7 @@ export default function AnimatedSection({
   variants,
   threshold = 0.1,
 }: AnimatedSectionProps) {
-  const ref = useRef<HTMLElement>(null);
+  const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true, margin: "-80px", amount: threshold });
 
   return (
