@@ -11,4 +11,5 @@ export const heroStats = [
   { label: "3-day lead time" },
   { label: "OEM-grade only" },
   { label: "Technical advisory" },
+  { label: "24-hour service" },
 ];
