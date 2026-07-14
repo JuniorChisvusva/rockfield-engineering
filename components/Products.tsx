@@ -40,6 +40,29 @@ export default function Products({ products }: ProductsProps) {
     });
   };
 
+  const downloadProductImages = async (product: ProductCardData) => {
+    const allImages = [product.thumbnail.src, ...product.images.map((img) => img.src), ...product.previewImages.map((img) => img.src)];
+    const uniqueImages = Array.from(new Set(allImages));
+
+    for (let i = 0; i < uniqueImages.length; i++) {
+      try {
+        const response = await fetch(uniqueImages[i]);
+        const blob = await response.blob();
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        const extension = uniqueImages[i].split(".").pop() || "jpg";
+        a.download = `${product.title.replace(/\s+/g, "_")}_${i + 1}.${extension}`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        window.URL.revokeObjectURL(url);
+      } catch (error) {
+        console.error("Failed to download image:", uniqueImages[i], error);
+      }
+    }
+  };
+
   useEffect(() => {
     if (activeGallery) {
       document.body.style.overflow = "hidden";
@@ -158,19 +181,18 @@ export default function Products({ products }: ProductsProps) {
                       </button>
                     ))}
                   </div>
-                  <div className="mt-5 flex flex-wrap gap-2.5">
-                    <a href="#contact" className="inline-flex items-center gap-2 rounded-full bg-blue-600 px-4 py-2.5 text-xs font-semibold text-white transition-all duration-200 hover:bg-blue-500 hover:shadow-[0_0_20px_rgba(37,99,235,0.3)]">
-                      Request Quote <ArrowRight size={14} />
-                    </a>
-                    <a
-                      href="/products/spec-sheet.pdf"
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-2 rounded-full border border-white/8 bg-white/5 px-4 py-2.5 text-xs font-semibold text-slate-300 transition-all duration-200 hover:border-white/20 hover:bg-white/10"
-                    >
-                      <Download size={14} /> Download
-                    </a>
-                  </div>
+                   <div className="mt-5 flex flex-wrap gap-2.5">
+                     <a href="/contact#quote" className="inline-flex items-center gap-2 rounded-full bg-blue-600 px-4 py-2.5 text-xs font-semibold text-white transition-all duration-200 hover:bg-blue-500 hover:shadow-[0_0_20px_rgba(37,99,235,0.3)]">
+                       Request Quote <ArrowRight size={14} />
+                     </a>
+                     <button
+                       type="button"
+                       onClick={() => downloadProductImages(product)}
+                       className="inline-flex items-center gap-2 rounded-full border border-white/8 bg-white/5 px-4 py-2.5 text-xs font-semibold text-slate-300 transition-all duration-200 hover:border-white/20 hover:bg-white/10"
+                     >
+                       <Download size={14} /> Download
+                     </button>
+                   </div>
                 </div>
               </div>
             </motion.article>

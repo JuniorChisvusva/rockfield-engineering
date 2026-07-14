@@ -63,6 +63,15 @@ export default function Contact() {
     }
   }, [quoteSubmitted, contactSubmitted]);
 
+  useEffect(() => {
+    if (window.location.hash === "#quote") {
+      const quoteElement = document.getElementById("quote");
+      if (quoteElement) {
+        quoteElement.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+  }, []);
+
   return (
     <section id="contact" ref={sectionRef} className="relative bg-[#030712] px-4 py-24 text-white sm:px-6 lg:px-8">
       <div className="noise-overlay" />
@@ -131,12 +140,13 @@ export default function Contact() {
           </motion.div>
 
           <div className="grid gap-8">
-            <motion.form
-              initial={{ opacity: 0, y: 20 }}
-              animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-              transition={{ duration: 0.6, delay: 0.15 }}
-              onSubmit={handleSubmit(onQuoteSubmit)}
-            >
+             <motion.form
+               id="quote"
+               initial={{ opacity: 0, y: 20 }}
+               animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+               transition={{ duration: 0.6, delay: 0.15 }}
+               onSubmit={handleSubmit(onQuoteSubmit)}
+             >
               <Card>
                 <div className="flex items-center justify-between">
                   <h3 className="text-xl font-semibold">Request a quotation</h3>

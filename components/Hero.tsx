@@ -41,7 +41,7 @@ export default function Hero() {
 
             <motion.div variants={staggerItem} className="mt-10 flex flex-col gap-3 sm:flex-row">
               <motion.a
-                href="#products"
+                href="/products"
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
                 className="inline-flex items-center justify-center gap-2 rounded-full bg-blue-600 px-7 py-3.5 text-sm font-semibold text-white transition-all duration-200 hover:bg-blue-500 hover:shadow-[0_0_30px_rgba(37,99,235,0.3)]"
@@ -49,7 +49,7 @@ export default function Hero() {
                 Explore Products <ChevronRight size={18} />
               </motion.a>
               <motion.a
-                href="#contact"
+                href="/contact"
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
                 className="inline-flex items-center justify-center gap-2 rounded-full border border-white/10 bg-white/5 px-7 py-3.5 text-sm font-semibold text-white backdrop-blur-sm transition-all duration-200 hover:border-white/20 hover:bg-white/10"
