@@ -67,7 +67,7 @@ export default function Navbar() {
     >
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
         <Link href="/" className="flex items-center" onClick={handleLinkSelect}>
-          <Image src="/images/logo.png" alt={siteConfig.name} width={140} height={40} className="h-9 w-auto" priority />
+          <Image src="/images/logo.png" alt={siteConfig.name} width={485} height={145} className="h-9 w-auto" priority />
         </Link>
 
         <div className="hidden items-center gap-8 lg:flex">

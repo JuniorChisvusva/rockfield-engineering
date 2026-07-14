@@ -26,7 +26,7 @@ export default function Footer() {
         <div className="grid gap-10 lg:grid-cols-[1.3fr_1fr_1fr_1.2fr]">
           <div className="lg:pr-8">
             <Link href="/" className="inline-block">
-              <Image src="/images/logo.png" alt={siteConfig.name} width={160} height={44} className="h-10 w-auto" />
+              <Image src="/images/logo.png" alt={siteConfig.name} width={485} height={145} className="h-10 w-auto" />
             </Link>
             <p className="mt-5 max-w-sm text-sm leading-7 text-slate-400">
               Premium industrial engineering supply and support for Zimbabwe&apos;s most demanding operations. Authorised distributor for global engineering brands.
